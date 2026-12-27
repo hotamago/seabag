@@ -1,0 +1,6 @@
+/target/
+/dist/
+/screenshots/
+/docs/tasks/
+*.mo
+__pycache__/

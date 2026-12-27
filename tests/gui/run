@@ -1,0 +1,289 @@
+#!/usr/bin/env -S python3 -B
+"""End-to-end tests of the application in an invisible GNOME session: real windows, real key presses, real files.
+
+  tests/gui/run                    all tests
+  tests/gui/run extract password   only these
+  tests/gui/run --release          use target/release instead of target/debug
+
+Needs GNOME Shell 48 or later and `cargo build`.
+"""
+import argparse, random, sys, time, traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from session import Failure, Session  # noqa: E402
+
+TESTS = {}
+
+
+def test(**options):
+    def add(function):
+        TESTS[function.__name__] = (function, options)
+        return function
+    return add
+
+
+def equal(got, want, what):
+    if got != want:
+        raise Failure(f"{what}: got {got!r:.400}, want {want!r:.400}")
+
+
+def tree(folder):
+    return sorted(str(path.relative_to(folder)) for path in folder.rglob("*"))
+
+
+def listing(s, archive, *options):
+    import json
+    entries = json.loads(s.cli("list", "--json", *options, archive))["entries"]
+    return sorted(entry["path"] for entry in entries)
+
+
+def sample(s, name="photos"):
+    """A folder with a few files in Downloads."""
+    folder = s.dir / "home/Downloads" / name
+    (folder / "deep/er").mkdir(parents=True)
+    (folder / "a.txt").write_text("alpha\n")
+    (folder / "b.txt").write_text("beta\n" * 1000)
+    (folder / "deep/er/c.bin").write_bytes(random.Random(1).randbytes(300_000))
+    return folder
+
+
+def packed(s, name="photos.zip", *options):
+    """An archive with the content of the sample folder at its top level. The folder is gone afterwards."""
+    folder = sample(s)
+    archive = folder.parent / name
+    s.cli("create", archive, *sorted(folder.iterdir()), *options)
+    stash = s.dir / "stash"
+    folder.rename(stash)
+    return archive, stash
+
+
+def same(a, b, what):
+    equal(tree(a), tree(b), what)
+    for path in filter(Path.is_file, b.rglob("*")):
+        equal((a / path.relative_to(b)).read_bytes(), path.read_bytes(), f"{what}: {path.name}")
+
+
+@test()
+def double_click(s):
+    """Opening an archive from the file manager extracts it next to it, without a window."""
+    archive, stash = packed(s)
+    s.gui(archive).wait(20)
+    same(archive.parent / "photos", stash, "extracted")
+    s.gui(archive).wait(20)
+    same(archive.parent / "photos (2)", stash, "extracted again, nothing replaced")
+    equal(s.windows(), [], "windows")
+    equal(s.selected(), [archive.parent / "photos", archive.parent / "photos (2)"], "selected in the file manager")
+
+
+@test()
+def look_and_extract(s):
+    """The window shows the content; Enter extracts all of it next to the archive."""
+    archive, stash = packed(s, "photos.tar.zst")
+    s.gui("--open", archive)
+    s.wait_window("photos.tar.zst")
+    s.press("Return")
+    s.wait((archive.parent / "photos/deep/er/c.bin").exists, "extraction")
+    same(archive.parent / "photos", stash, "extracted")
+
+
+@test()
+def extract_selection(s):
+    """Only what is selected, straight into the folder; a name that exists brings up a question."""
+    archive, stash = packed(s)
+    (archive.parent / "a.txt").write_text("mine")
+    s.gui("--open", archive)
+    s.wait_window("photos.zip")
+    s.press("Control_L", "f")
+    s.type("a.txt")
+    time.sleep(0.5)
+    s.press("Return")  # To the results
+    s.press("Control_L", "a")
+    s.press("Control_L", "e")
+    time.sleep(1)
+    s.press("Return")  # Keep both
+    s.wait((archive.parent / "a (2).txt").exists, "a second file")
+    equal((archive.parent / "a.txt").read_text(), "mine", "the old file")
+    equal((archive.parent / "a (2).txt").read_text(), "alpha\n", "the new file")
+
+
+@test()
+def password(s):
+    """Encrypted names: asked for before anything is shown, a wrong one is noticed."""
+    secret = s.dir / "secret"
+    secret.write_text("sesame\n")
+    archive, stash = packed(s, "photos.7z", "--encrypt-names", "--password-file", secret)
+    s.gui("--open", archive)
+    s.wait_window("photos.7z")
+    s.type("wrong")
+    s.press("Return")
+    time.sleep(0.8)
+    s.type("sesame")
+    s.press("Return")
+    time.sleep(1)
+    s.press("Return")  # Extract, without another question
+    s.wait((archive.parent / "photos/deep/er/c.bin").exists, "extraction")
+    same(archive.parent / "photos", stash, "extracted")
+
+
+@test()
+def password_without_window(s):
+    secret = s.dir / "secret"
+    secret.write_text("sesame\n")
+    archive, stash = packed(s, "photos.zip", "--encrypt", "--password-file", secret)
+    program = s.gui("--extract-here", archive)
+    s.wait(lambda: s.windows(), "the question")
+    time.sleep(0.5)
+    s.type("sesame")
+    s.press("Return")
+    program.wait(20)
+    same(archive.parent / "photos", stash, "extracted")
+
+
+@test()
+def quick_compress(s):
+    """One click in the file manager: an archive with a free name next to the files."""
+    folder = sample(s)
+    s.gui("--quick-compress", "zip", folder).wait(20)
+    s.gui("--quick-compress", "7z", folder / "a.txt", folder / "deep").wait(20)
+    s.gui("--quick-compress", "zip", folder).wait(20)
+    equal(listing(s, folder.parent / "photos.zip")[:3], ["photos", "photos/a.txt", "photos/b.txt"], "zip")
+    equal(listing(s, folder / "photos.7z"), ["a.txt", "deep", "deep/er", "deep/er/c.bin"], "7z")
+    if not (folder.parent / "photos (2).zip").exists():
+        raise Failure("the second archive replaced the first")
+
+
+@test()
+def compress_dialog(s):
+    """Name and password by keyboard, the rest as it is."""
+    folder = sample(s)
+    s.gui("--compress", folder)
+    s.wait_window("Compress")
+    s.press("Control_L", "a")
+    s.type("backup")
+    s.press("Return")
+    archive = folder.parent / "backup.zip"
+    s.wait(archive.exists, "the archive")
+    s.cli("test", archive)
+    equal(listing(s, archive), sorted(["photos"] + [f"photos/{name}" for name in tree(folder)]), "content")
+
+
+@test()
+def edit(s):
+    """New folder, rename, delete, all in the window."""
+    archive, _ = packed(s)
+    s.gui("--open", archive)
+    s.wait_window("photos.zip")
+    s.press("Control_L", "Shift_L", "f")
+    time.sleep(0.5)
+    s.type("new")
+    s.press("Return")
+    s.wait(lambda: "new" in listing(s, archive), "the new folder")
+    time.sleep(0.5)
+    s.click(200, 93)  # The first row: “deep”
+    s.press("F2")
+    time.sleep(0.5)
+    s.press("Control_L", "a")
+    s.type("shallow")
+    s.press("Return")
+    s.wait(lambda: "shallow/er/c.bin" in listing(s, archive), "the new name")
+    time.sleep(0.5)
+    s.press("Control_L", "f")
+    s.type("b.txt")
+    time.sleep(0.5)
+    s.press("Return")  # To the results
+    s.press("Control_L", "a")
+    s.press("Delete")
+    time.sleep(0.5)
+    s.press("Tab")
+    s.press("Return")
+    s.wait(lambda: "b.txt" not in listing(s, archive), "the deletion")
+    equal(listing(s, archive), ["a.txt", "new", "shallow", "shallow/er", "shallow/er/c.bin"], "content")
+
+
+@test()
+def not_an_archive(s):
+    file = s.dir / "home/Downloads/fake.zip"
+    file.write_text("no archive at all")
+    s.gui("--open", file)
+    s.wait_window("fake.zip")
+    program = s.gui("--extract-here", file)
+    time.sleep(1.5)
+    s.press("Escape")
+    program.wait(20)
+    equal(tree(file.parent), ["fake.zip"], "nothing was left behind")
+
+
+@test(nautilus=True)
+def files_menu(s):
+    """The menu items in GNOME Files, and Enter on an archive."""
+    archive, stash = packed(s)
+    downloads = archive.parent
+    (s.dir / "config/mimeapps.list").write_text(
+        "[Default Applications]\napplication/zip=io.github.hotamago.Seabag.desktop\n")
+    s.files(downloads)
+
+    def first_item():
+        """Of the first file. From the end of the menu: Properties, the submenu, and what does it right away."""
+        s.click(280, 130, button="SECONDARY")
+        s.wait(lambda: s.eval("global.get_window_actors().filter(a => a.mapped).length") == 2, "the menu")
+        time.sleep(0.5)
+        for _ in range(3):
+            s.press("Up")
+        s.press("Return")
+
+    first_item()
+    s.wait((downloads / "photos/deep/er/c.bin").exists, "“Extract Here”")
+    same(downloads / "photos", stash, "extracted")
+    time.sleep(1.5)  # Files selects the new folder
+    first_item()
+    s.wait((downloads / "photos (2).zip").exists, "“Compress to”")
+    s.cli("test", downloads / "photos (2).zip")
+    time.sleep(1.5)
+    s.press("Return")
+    s.wait((downloads / "photos (2)").exists, "opening an archive")
+
+
+@test()
+def checksums(s):
+    file = s.dir / "home/Downloads/file"
+    file.write_text("abc")
+    s.gui("--checksums", file)
+    s.wait_window("Checksums")
+    s.type("352441c2")
+    time.sleep(0.5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("tests", nargs="*", metavar="TEST")
+    parser.add_argument("--release", action="store_true")
+    options = parser.parse_args()
+    failed = []
+    for name in options.tests or TESTS:
+        function, settings = TESTS[name]
+        start = time.monotonic()
+        try:
+            with Session(build="release" if options.release else "debug", **settings) as s:
+                try:
+                    function(s)
+                    if errors := s.errors():
+                        raise Failure("messages of the toolkit:\n  " + "\n  ".join(errors))
+                except BaseException:
+                    s.screenshot(Path(__file__).resolve().parents[2] / f"target/gui-failures/{name}.png", window=False)
+                    print(s.log()[-2000:])
+                    raise
+            print(f"ok      {name} ({time.monotonic() - start:.1f} s)", flush=True)
+        except Failure as failure:
+            failed.append(name)
+            print(f"FAILED  {name}: {failure}", flush=True)
+        except Exception:
+            failed.append(name)
+            print(f"FAILED  {name}", flush=True)
+            traceback.print_exc()
+    if failed:
+        sys.exit(f"{len(failed)} failed: {' '.join(failed)}")
+
+
+if __name__ == "__main__":
+    main()

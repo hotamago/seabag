@@ -1,0 +1,20 @@
+[package]
+name = "seabag-nautilus"
+description = "Archive manager for GNOME: menu items in GNOME Files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "seabag_nautilus"
+crate-type = ["cdylib"]
+
+[dependencies]
+gio-sys = "0.22"
+glib-sys = { version = "0.22", features = ["v2_80"] }
+gobject-sys = { version = "0.22", features = ["v2_80"] }
+
+[build-dependencies]
+pkg-config = "0.3"

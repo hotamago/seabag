@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="io.github.hotamago.Seabag" path="/io/github/hotamago/Seabag/">
+    <key name="window-width" type="i">
+      <default>960</default>
+      <summary>Width of the window</summary>
+      <description>Width of the main window in pixels.</description>
+    </key>
+    <key name="window-height" type="i">
+      <default>640</default>
+      <summary>Height of the window</summary>
+      <description>Height of the main window in pixels.</description>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Whether the window is maximized</summary>
+      <description>Whether the main window is maximized.</description>
+    </key>
+    <key name="extract-on-open" type="b">
+      <default>true</default>
+      <summary>Extract when an archive is opened</summary>
+      <description>Extract right away instead of showing the content when an archive is opened.</description>
+    </key>
+    <key name="show-result" type="b">
+      <default>true</default>
+      <summary>Select the result in the file manager</summary>
+      <description>Select the new file or folder in the file manager after a job that started there.</description>
+    </key>
+    <key name="delete-after-extract" type="b">
+      <default>false</default>
+      <summary>Move the archive to the trash after extracting</summary>
+      <description>Move the archive to the trash after a successful extraction.</description>
+    </key>
+    <key name="format" type="s">
+      <default>'zip'</default>
+      <summary>Default archive format</summary>
+      <description>Archive format used when a new archive is created.</description>
+    </key>
+    <key name="level" type="s">
+      <default>'normal'</default>
+      <summary>Default compression level</summary>
+      <description>Compression level used when a new archive is created.</description>
+    </key>
+    <key name="sort-column" type="s">
+      <default>'name'</default>
+      <summary>Column the file list is sorted by</summary>
+      <description>Column the file list is sorted by.</description>
+    </key>
+    <key name="sort-descending" type="b">
+      <default>false</default>
+      <summary>Sort the file list in descending order</summary>
+      <description>Whether the file list is sorted in descending order.</description>
+    </key>
+  </schema>
+</schemalist>

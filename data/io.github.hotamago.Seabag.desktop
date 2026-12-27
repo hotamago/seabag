@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Seabag
+Name[vi]=Seabag
+GenericName=Archive Manager
+GenericName[vi]=Trình quản lý tệp nén
+Comment=Compress and extract archives
+Comment[vi]=Nén và giải nén tệp
+Exec=seabag-gui %F
+Icon=io.github.hotamago.Seabag
+Terminal=false
+Categories=GTK;GNOME;Utility;Archiving;Compression;
+Keywords=archive;compression;extract;zip;7z;rar;tar;
+Keywords[vi]=tệp nén;nén;giải nén;zip;7z;rar;tar;
+StartupNotify=false
+SingleMainWindow=false
+MimeType=application/zip;application/x-7z-compressed;application/vnd.rar;application/x-tar;application/x-ustar;application/x-tarz;application/x-compressed-tar;application/x-bzip2-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/x-lz4-compressed-tar;application/x-lzip-compressed-tar;application/x-lzma-compressed-tar;application/vnd.ms-cab-compressed;application/vnd.efi.iso;application/x-rpm;application/x-source-rpm;application/vnd.debian.binary-package;application/x-cpio;application/x-cpio-compressed;application/x-archive;application/x-arj;application/x-lha;application/x-xar;application/x-ms-wim;application/vnd.squashfs;application/gzip;application/x-bzip2;application/x-xz;application/zstd;application/x-lz4;application/x-lzip;application/x-lzma;application/x-lzop;application/x-compress;application/vnd.android.package-archive;application/vnd.comicbook+zip;application/vnd.comicbook-rar;application/x-iso9660-appimage;
+Actions=new-archive;
+
+[Desktop Action new-archive]
+Name=New Archive
+Name[vi]=Tạo tệp nén
+Exec=seabag-gui --compress

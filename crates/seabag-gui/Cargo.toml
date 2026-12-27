@@ -1,0 +1,20 @@
+[package]
+name = "seabag-gui"
+description = "Archive manager for GNOME: the application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_8"] }
+anyhow.workspace = true
+async-channel = "2"
+gio-unix = "0.22"
+gettext-rs = { version = "0.9", features = ["gettext-system"] }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
+seabag-engine.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    # The runner image has neither libadwaita 1.8 nor a current GNOME Shell.
+    container: ubuntu:26.04
+    env:
+      CARGO_HOME: /opt/rust/cargo
+      RUSTUP_HOME: /opt/rust/rustup
+    steps:
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential pkg-config \
+            libgtk-4-dev libadwaita-1-dev libarchive-dev libnautilus-extension-dev \
+            gettext desktop-file-utils appstream lintian \
+            7zip 7zip-rar zip unzip tar gzip xz-utils zstd bzip2 lz4 lzip libarchive-tools b3sum xorriso python3 \
+            gnome-shell gjs nautilus bubblewrap dbus-daemon libglib2.0-bin procps adwaita-icon-theme fonts-cantarell
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Use an ordinary account
+        run: |
+          useradd --create-home tester
+          chown -R tester /opt/rust "$GITHUB_WORKSPACE"
+      - name: Check
+        run: runuser -u tester -- env HOME=/home/tester CI=true scripts/check.sh
+      - name: Package
+        run: runuser -u tester -- env HOME=/home/tester scripts/package-release.sh
+      - name: Lint and install the package
+        run: |
+          lintian --allow-root --fail-on error dist/seabag_*.deb
+          apt-get install -y ./dist/seabag_*.deb
+          seabag --version
+      - name: Test the windows and the Files menu
+        run: runuser -u tester -- env HOME=/home/tester tests/gui/run --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/*
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: gui-failures
+          path: target/gui-failures
+          if-no-files-found: ignore

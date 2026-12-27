@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.hotamago.Seabag</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Seabag</name>
+  <summary>Compress and extract archives</summary>
+  <description>
+    <p>Seabag is an archive manager for GNOME: it compresses and extracts archives, both directions with the same care.</p>
+    <p>Extract zip, 7z, rar, tar with any compression, iso, cab, deb, rpm and dozens more formats into the folder of the archive with one click. Create zip, 7z, tar.zst, tar.xz, tar.gz, tar.bz2, tar.lz4 and tar archives, with compression levels, AES-256 passwords, encrypted file names and volumes.</p>
+    <p>Change archives in place: add, delete and rename files. Compute checksums and test archives before you trust them.</p>
+    <p>Extraction runs in a sandboxed worker process and is safe against path traversal, links and decompression bombs. File names in old encodings are detected.</p>
+  </description>
+  <launchable type="desktop-id">io.github.hotamago.Seabag.desktop</launchable>
+  <provides>
+    <binary>seabag</binary>
+    <binary>seabag-gui</binary>
+    <mediatype>application/zip</mediatype>
+    <mediatype>application/x-7z-compressed</mediatype>
+    <mediatype>application/vnd.rar</mediatype>
+    <mediatype>application/x-tar</mediatype>
+    <mediatype>application/x-ustar</mediatype>
+    <mediatype>application/x-tarz</mediatype>
+    <mediatype>application/x-compressed-tar</mediatype>
+    <mediatype>application/x-bzip2-compressed-tar</mediatype>
+    <mediatype>application/x-xz-compressed-tar</mediatype>
+    <mediatype>application/x-zstd-compressed-tar</mediatype>
+    <mediatype>application/x-lz4-compressed-tar</mediatype>
+    <mediatype>application/x-lzip-compressed-tar</mediatype>
+    <mediatype>application/x-lzma-compressed-tar</mediatype>
+    <mediatype>application/vnd.ms-cab-compressed</mediatype>
+    <mediatype>application/vnd.efi.iso</mediatype>
+    <mediatype>application/x-rpm</mediatype>
+    <mediatype>application/x-source-rpm</mediatype>
+    <mediatype>application/vnd.debian.binary-package</mediatype>
+    <mediatype>application/x-cpio</mediatype>
+    <mediatype>application/x-cpio-compressed</mediatype>
+    <mediatype>application/x-archive</mediatype>
+    <mediatype>application/x-arj</mediatype>
+    <mediatype>application/x-lha</mediatype>
+    <mediatype>application/x-xar</mediatype>
+    <mediatype>application/x-ms-wim</mediatype>
+    <mediatype>application/vnd.squashfs</mediatype>
+    <mediatype>application/gzip</mediatype>
+    <mediatype>application/x-bzip2</mediatype>
+    <mediatype>application/x-xz</mediatype>
+    <mediatype>application/zstd</mediatype>
+    <mediatype>application/x-lz4</mediatype>
+    <mediatype>application/x-lzip</mediatype>
+    <mediatype>application/x-lzma</mediatype>
+    <mediatype>application/x-lzop</mediatype>
+    <mediatype>application/x-compress</mediatype>
+    <mediatype>application/vnd.android.package-archive</mediatype>
+    <mediatype>application/vnd.comicbook+zip</mediatype>
+    <mediatype>application/vnd.comicbook-rar</mediatype>
+    <mediatype>application/x-iso9660-appimage</mediatype>
+  </provides>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <url type="homepage">https://github.com/hotamago/seabag</url>
+  <url type="bugtracker">https://github.com/hotamago/seabag/issues</url>
+  <url type="vcs-browser">https://github.com/hotamago/seabag</url>
+  <developer id="io.github.hotamago">
+    <name>hotamago</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#cfe3f7</color>
+    <color type="primary" scheme_preference="dark">#1b3a57</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://raw.githubusercontent.com/hotamago/seabag/main/docs/images/browser.png</image>
+      <caption>Browse the contents of an archive</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/hotamago/seabag/main/docs/images/compress.png</image>
+      <caption>Create a new archive</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.0" date="2026-12-27">
+      <description>
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+  <translation type="gettext">seabag</translation>
+</component>

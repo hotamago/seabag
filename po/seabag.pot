@@ -1,0 +1,1207 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the seabag package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seabag\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Show in Files"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Archive formats by"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Archive"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Open"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Compress Files"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extract"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Extract to Another Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#: crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Test"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Properties"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Content"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Search"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Go Up"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Rename"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Delete"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "New Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Application"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "New Window"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Close Window"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Preferences"
+msgstr ""
+
+#: crates/seabag-gui/src/app.rs
+#, no-c-format
+msgid "Quit"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs
+#, no-c-format
+msgid "Calculating…"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs
+#, no-c-format
+msgid "Copy"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs
+#, no-c-format
+msgid "Compare with a Known Checksum"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs
+#, no-c-format
+msgid "They match"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs
+#, no-c-format
+msgid "No match"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Checksums"
+msgstr ""
+
+#: crates/seabag-gui/src/checksums.rs crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Failed: {detail}"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Create"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/progress.rs
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Cancel"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Add Files…"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Add Folder…"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/list.rs
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Name"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Location"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Format"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Compression"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Password (optional)"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Hide File Names"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Nobody can see what is inside without the password"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Weak Encryption for Old Programs"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Windows Explorer cannot open strongly encrypted ZIP files"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "More Options"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "One Archive for Each Item"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Do Not Split"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "4 GB (USB sticks with FAT32)"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "700 MB (CD)"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "25 MB (e-mail)"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Other Size"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Split into Parts"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Size of a Part in MB"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Method"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Automatic"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Dictionary"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Solid"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Smaller, but extracting a single file takes longer"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Processor Threads"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Leave Out, for Example *.tmp, node_modules"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Compress"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Add Files"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Add Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Leave This Out"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Nothing Selected"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "{n} Item"
+msgid_plural "{n} Items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Add files or drop them here"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Calculating the size…"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/text.rs
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "{n} file, {size}"
+msgid_plural "{n} files, {size}"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/compress.rs crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Replace"
+msgstr ""
+
+#: crates/seabag-gui/src/compress.rs
+#, no-c-format
+msgid "Name (exists already)"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Failed"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extract To"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Extracting “{name}”"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Extract to a Folder You Can Write To"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extracted with Problems"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "“{name}” Extracted"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "{amount}, in “{folder}”"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "{n} Archive Extracted"
+msgid_plural "{n} Archives Extracted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Creating “{name}”"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Compressed with Problems"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "{size}, {percent} % smaller"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "“{name}” Is Ready"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "{n} Archive Is Ready"
+msgid_plural "{n} Archives Are Ready"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "Testing “{name}”"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "“{name}”: {amount}"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "{n} archive"
+msgid_plural "{n} archives"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/flows.rs
+#, no-c-format
+msgid "No Problems Found"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Close"
+msgstr ""
+
+#: crates/seabag-gui/src/flows.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "The Test Found Problems"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs
+#, no-c-format
+msgid "Nothing Found"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs
+#, no-c-format
+msgid "Empty Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs
+#, no-c-format
+msgid "Size"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Modified"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Encrypted"
+msgstr ""
+
+#: crates/seabag-gui/src/list.rs
+#, no-c-format
+msgid "Top Level"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Opening an Archive in Files"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "The other choice is always in the menu of the right mouse button"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Extracts It"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Shows the Content"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Select the Result in Files"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Move Extracted Archives to the Trash"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Only after everything was extracted without a problem"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extracting"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Format of New Archives"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Compressing"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Open All Archives with Seabag"
+msgstr ""
+
+#: crates/seabag-gui/src/preferences.rs
+#, no-c-format
+msgid "Seabag Opens All Archives"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "Pause"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "Continue"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "Paused"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "Cancelling…"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "Preparing…"
+msgstr ""
+
+#: crates/seabag-gui/src/progress.rs
+#, no-c-format
+msgid "{size}/s"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "That was not the right password. Try again."
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "“{name}” is encrypted."
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Password Required"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Password"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Unlock"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "{n} File Exists Already"
+msgid_plural "{n} Files Exist Already"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Keep the Old Ones"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Keep Both"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid ""
+"“{name}” has {packed} and grows to at least {unpacked}. Archives like this "
+"are sometimes made to fill up the disk. Only extract it if you trust where "
+"it comes from."
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Extract a Suspicious Archive?"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "Extract Anyway"
+msgstr ""
+
+#: crates/seabag-gui/src/questions.rs
+#, no-c-format
+msgid "A name cannot contain “/”."
+msgstr ""
+
+#: crates/seabag-gui/src/report.rs
+#, no-c-format
+msgid "{n} problem"
+msgid_plural "{n} problems"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/report.rs
+#, no-c-format
+msgid "Problems"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Home"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Cancelled"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "The file does not exist any more."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "You do not have the permission to do this here."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "This is not an archive, or a format that is not supported."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid ""
+"This archive needs an additional package. Install “7zip-rar” to extract RAR "
+"archives."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "The archive is damaged."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "A part of the archive is missing. All parts must be in the same folder."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "The password is wrong."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "There is not enough free space."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "A file with this name exists already."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Left out: it would be placed outside of the folder."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Left out: a link that points outside of the folder, to “{target}”."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Left out: a device or pipe, not a file."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Renamed: the stored name is not a valid file name."
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Damaged: {detail}"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "The archive is unusual: {detail}"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Opens everywhere"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Smallest, can hide the file names"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Fastest, keeps Linux permissions"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Small, keeps Linux permissions"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "The classic on Linux"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "For old systems"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Barely compressed, instantly there"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Bundled without compression"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "None"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Fast"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Normal"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "High"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "Maximum"
+msgstr ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "{n} second left"
+msgid_plural "{n} seconds left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "{n} minute left"
+msgid_plural "{n} minutes left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/text.rs
+#, no-c-format
+msgid "{n} hour left"
+msgid_plural "{n} hours left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/widgets.rs
+#, no-c-format
+msgid "All Files"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Open…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Compress…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Checksums…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Encoding of the File Names"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "About Seabag"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Japanese"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Simplified Chinese"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Traditional Chinese"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Korean"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Vietnamese"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Thai"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Cyrillic"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Central European"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Arabic"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Western"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Next to the Archive"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Downloads"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Desktop"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Another Folder…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "New Folder…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Extract To…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Rename…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Copy Path"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Main Menu"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Add to the Archive"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Search the Archive"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Reading the Archive…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Where the Files Go"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extract to"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Cancel the Running Job?"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "What is not finished will be removed."
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Cancel Job and Close"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extract {n} Item"
+msgid_plural "Extract {n} Items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Archives"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Open Archives"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Cannot Open This File"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extracting to “{folder}”"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Extracted to “{folder}”"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Show"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Testing"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "No problems found"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "“{name}” is ready"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "The Archive Was Not Changed"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Adding {n} Item"
+msgid_plural "Adding {n} Items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "{n} item added"
+msgid_plural "{n} items added"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "This name is taken."
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Creating a Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Renaming"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Delete “{name}”?"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Delete {n} Item?"
+msgid_plural "Delete {n} Items?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "It will be removed from the archive. This cannot be undone."
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Deleting"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "{n} item deleted"
+msgid_plural "{n} items deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Opening “{name}”"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "No application opens “{name}”"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Folder"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Files"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Size of the Archive"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Size of the Content"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Ratio"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Content and file names"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Parts"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Comment"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Open an Archive…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Compress Files…"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Pack and Unpack"
+msgstr ""
+
+#: crates/seabag-gui/src/window.rs
+#, no-c-format
+msgid "Drop an archive to look inside, or any other files to compress them"
+msgstr ""
+
+#: crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Compress to “{}”"
+msgstr ""
+
+#: crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Extract Here"
+msgstr ""
+
+#: crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Show Content"
+msgstr ""
+
+#: crates/seabag-nautilus/src/menu.rs
+#, no-c-format
+msgid "Extract to New Folder"
+msgstr ""

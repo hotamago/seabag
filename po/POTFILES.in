@@ -1,0 +1,3 @@
+# Files with translatable strings. A folder means every .rs file below it.
+crates/seabag-gui/src
+crates/seabag-nautilus/src
