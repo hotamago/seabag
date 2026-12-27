@@ -51,11 +51,11 @@ jobs:
           seabag --version
       - name: Test the windows and the Files menu
         run: runuser -u tester -- env HOME=/home/tester tests/gui/run --release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: gui-failures
