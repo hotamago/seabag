@@ -3,7 +3,7 @@ use gtk::gio;
 
 use crate::{
     APP_ID,
-    app::desktop_app,
+    app::{desktop_app, for_others},
     job::spawn,
     settings::Settings,
     text::{format_name, tr},
@@ -27,23 +27,10 @@ const MAIN_TYPES: [&str; 12] = [
     "application/x-bzip2",
 ];
 
-/// Packages, disk images and comic books are archives too, but opening one means something else to most people.
-const FOR_OTHERS: [&str; 9] = [
-    "application/vnd.debian.binary-package",
-    "application/x-rpm",
-    "application/x-source-rpm",
-    "application/vnd.android.package-archive",
-    "application/vnd.efi.iso",
-    "application/x-iso9660-appimage",
-    "application/vnd.squashfs",
-    "application/vnd.comicbook+zip",
-    "application/vnd.comicbook-rar",
-];
-
 /// Make Seabag the application that opens archives. Returns whether that worked.
 pub fn make_default() -> bool {
     let Some(app) = desktop_app() else { return false };
-    let mut kinds = app.supported_types().into_iter().filter(|kind| !FOR_OTHERS.contains(&kind.as_str()));
+    let mut kinds = app.supported_types().into_iter().filter(|kind| !for_others(kind));
     kinds.all(|kind| app.set_as_default_for_type(&kind).is_ok())
 }
 

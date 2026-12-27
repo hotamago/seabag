@@ -74,6 +74,9 @@ def double_click(s):
     same(archive.parent / "photos (2)", stash, "extracted again, nothing replaced")
     equal(s.windows(), [], "windows")
     equal(s.selected(), [archive.parent / "photos", archive.parent / "photos (2)"], "selected in the file manager")
+    package = archive.rename(archive.with_suffix(".apk"))
+    s.gui(package)
+    s.wait_window("photos.apk")  # Packages and disk images are shown, not unpacked
 
 
 @test()

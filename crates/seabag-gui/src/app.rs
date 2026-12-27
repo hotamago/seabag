@@ -1,6 +1,10 @@
 //! The application: one process for all windows, and what the command line asks for.
 
-use std::{cell::RefCell, path::PathBuf, rc::Rc};
+use std::{
+    cell::RefCell,
+    path::{Path, PathBuf},
+    rc::Rc,
+};
 
 use adw::prelude::*;
 use gtk::{gio, glib};
@@ -78,9 +82,30 @@ pub fn archive_types() -> Vec<glib::GString> {
     desktop_app().map(|app| app.supported_types()).unwrap_or_default()
 }
 
+/// Packages, disk images and comic books are archives too, but opening one means something else to most people.
+const FOR_OTHERS: [&str; 9] = [
+    "application/vnd.debian.binary-package",
+    "application/x-rpm",
+    "application/x-source-rpm",
+    "application/vnd.android.package-archive",
+    "application/vnd.efi.iso",
+    "application/x-iso9660-appimage",
+    "application/vnd.squashfs",
+    "application/vnd.comicbook+zip",
+    "application/vnd.comicbook-rar",
+];
+
+pub fn for_others(kind: &str) -> bool {
+    FOR_OTHERS.contains(&kind)
+}
+
+fn kind(path: &Path) -> glib::GString {
+    gio::content_type_guess(Some(path), None::<&[u8]>).0
+}
+
 /// Whether the file type is one that Seabag registers for.
-pub fn is_archive(path: &std::path::Path) -> bool {
-    let (kind, _) = gio::content_type_guess(Some(path), None::<&[u8]>);
+pub fn is_archive(path: &Path) -> bool {
+    let kind = kind(path);
     path.is_file()
         && (archive_types().contains(&kind) || path.extension().is_some_and(|extension| extension == "001"))
 }
@@ -114,7 +139,9 @@ impl App {
         let extract = |target| self.run(flows::extract(this.clone(), files.clone(), target));
         match action.as_str() {
             "" if files.is_empty() => Window::new(self).present(),
-            "" if self.settings.extract_on_open() && files.iter().all(|file| is_archive(file)) => {
+            "" if self.settings.extract_on_open()
+                && files.iter().all(|file| is_archive(file) && !for_others(&kind(file))) =>
+            {
                 extract(Target::Here)
             }
             "" | "--open" => {
